@@ -1,0 +1,9 @@
+dn: ou=profesores,dc=daw2,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: profesores
+
+dn: ou=alumnos,dc=daw2,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: alumnos
