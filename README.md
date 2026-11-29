@@ -1,7 +1,7 @@
 # PR0104 · Despliegue de un servicio de directorio OpenLDAP
 
 **Módulo:** Despliegue de Aplicaciones Web (DAW2)
-**Alumnas:** Mia Kaori Carrera Salcedo y Nataly Paulino
+**Alumnas:** Mia Carrera y Nataly Paulino
 **Dominio:** `daw2.com` → base `dc=daw2,dc=com`
 
 ---
@@ -15,9 +15,8 @@
 5. [Configuración del cliente](#5-configuración-del-cliente)
 6. [Comprobación del login centralizado](#6-comprobación-del-login-centralizado)
 7. [XAMPP y aplicación web](#7-xampp-y-aplicación-web)
-8. [Scripts de automatización](#8-scripts-de-automatización)
-9. [Ventajas e inconvenientes](#9-ventajas-e-inconvenientes)
-10. [Estructura del repositorio](#10-estructura-del-repositorio)
+8. [Ventajas e inconvenientes](#8-ventajas-e-inconvenientes)
+9. [Estructura del repositorio](#9-estructura-del-repositorio)
 
 ---
 
@@ -324,44 +323,19 @@ La aplicación no tiene base de datos propia de usuarios ni comprueba la contras
 
 **1. Contraseña incorrecta.** Al entrar con `miacarrera` y una contraseña errónea, el servidor LDAP rechaza el `ldap_bind` y el login muestra el error.
 
-![Contraseña incorrecta](/imagenes/imagen17.PNG)
+![Contraseña incorrecta](/imagenes/contraseniaIncorrecta.PNG)
 
 **2. Inicio de sesión correcto.** Con la contraseña correcta, la aplicación guarda el usuario en la sesión y muestra el buscador. Arriba aparecen el usuario conectado y los datos del servidor LDAP.
 
-![Sesión iniciada](/imagenes/imagen18.PNG)
+![Sesión iniciada](/imagenes/iniciaSesion.PNG)
 
 **3. Búsqueda de usuarios.** Con "Todas" y el uid vacío, la búsqueda devuelve los 3 usuarios del directorio con sus atributos, leídos del servidor LDAP.
 
-![Búsqueda de usuarios](/imagenes/imagen19.PNG)
+![Búsqueda de usuarios](/imagenes/buscarUsuarios.PNG)
 
 ---
 
-## 8. Scripts de automatización
-
-En [`scripts/`](scripts/):
-
-| Script | Qué hace |
-|---|---|
-| `.env.example` | Variables de configuración (dominio, base, IP del servidor, contraseña del admin, URL de XAMPP). Se copia a `.env` y se rellena; el `.env` no se sube (está en `.gitignore`) |
-| `ldap-server.sh` | Instala `slapd`, responde a `dpkg-reconfigure` de forma automática y carga los tres LDIF |
-| `ldap-client.sh` | Instala los paquetes cliente, configura `nslcd`, `nsswitch.conf` y `pam_mkhomedir` |
-| `xampp-install.sh` | Instala XAMPP, desactiva el Apache de Ubuntu y copia la aplicación web |
-
-Uso:
-
-```bash
-cd scripts
-cp .env.example .env
-nano .env
-chmod +x *.sh
-./ldap-server.sh     # en el servidor
-./ldap-client.sh     # en el cliente
-./xampp-install.sh   # en el cliente
-```
-
----
-
-## 9. Ventajas e inconvenientes
+## 8. Ventajas e inconvenientes
 
 ### Ventajas
 
@@ -379,25 +353,19 @@ chmod +x *.sh
 
 ---
 
-## 10. Estructura del repositorio
+## 9. Estructura del repositorio
 
 ```
 PR0104/
 ├── README.md
-├── .gitignore
 ├── imagenes/
 ├── ldif/
 │   ├── ou.ldif
 │   ├── gr.ldif
 │   └── usr.ldif
-├── web/
-│   ├── config.php
-│   ├── index.php
-│   ├── login.php
-│   └── logout.php
-└── scripts/
-    ├── .env.example
-    ├── ldap-server.sh
-    ├── ldap-client.sh
-    └── xampp-install.sh
+└── web/
+    ├── config.php
+    ├── index.php
+    ├── login.php
+    └── logout.php
 ```
