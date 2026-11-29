@@ -90,7 +90,7 @@ Respuestas de `dpkg-reconfigure slapd`:
 | Remove the database when slapd is purged? | No |
 | Move old database? | Yes |
 
-![dpkg-reconfigure slapd](/imagenes/01-dpkg-reconfigure.png)
+![dpkg-reconfigure slapd](/imagenes/imagen1)
 
 Con esto se crea la raíz del árbol, `dc=daw2,dc=com`, y el administrador del directorio, `cn=admin,dc=daw2,dc=com`. El admin se identifica con `cn` y no con `uid` porque no es un usuario de Linux, sino una entrada propia de LDAP con permisos de escritura sobre el directorio.
 
