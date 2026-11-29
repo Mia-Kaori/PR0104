@@ -1,0 +1,41 @@
+dn: uid=diegolopez,ou=profesores,dc=daw2,dc=com
+objectClass: top
+objectClass: posixAccount
+objectClass: inetOrgPerson
+cn: Diego
+sn: Lopez Sanchez
+uid: diegolopez
+ou: profesores
+uidNumber: 10001
+gidNumber: 10000
+homeDirectory: /home/diegolopez
+loginShell: /bin/bash
+mail: diegolopez@daw2.com
+
+dn: uid=miacarrera,ou=alumnos,dc=daw2,dc=com
+objectClass: top
+objectClass: posixAccount
+objectClass: inetOrgPerson
+cn: Mia Kaori
+sn: Carrera Salcedo
+uid: miacarrera
+ou: alumnos
+uidNumber: 10002
+gidNumber: 10001
+homeDirectory: /home/miacarrera
+loginShell: /bin/bash
+mail: mia@gmail.com
+
+dn: uid=natalypaulino,ou=alumnos,dc=daw2,dc=com
+objectClass: top
+objectClass: posixAccount
+objectClass: inetOrgPerson
+cn: Nataly
+sn: Paulino
+uid: natalypaulino
+ou: alumnos
+uidNumber: 10003
+gidNumber: 10001
+homeDirectory: /home/natalypaulino
+loginShell: /bin/bash
+mail: natalypaulino@daw2.com
